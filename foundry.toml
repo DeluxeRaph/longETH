@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+[lint]
+# Aave interface (IPool, etc.) uses SCREAMING_SNAKE_CASE for function names; mocks implement those.
+exclude_lints = ["mixed-case-function"]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
