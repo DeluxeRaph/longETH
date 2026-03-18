@@ -133,7 +133,6 @@ Use the numbered scripts in [`script/unichain/steps`](/Users/raphaelnembhard/Pro
 
 Current deployed addresses on Unichain:
 
-- `Deployer / manager`: `0x0CD090fb4bb72Fa55189e540Fa815a0612FDf09b`
 - `USDC`: `0x078D782b760474a361dDA0AF3839290b0EF57AD6`
 - `USDT0`: `0x9151434b16b9763660705744891fA906F660EcC5`
 - `WETH`: `0x4200000000000000000000000000000000000006`
