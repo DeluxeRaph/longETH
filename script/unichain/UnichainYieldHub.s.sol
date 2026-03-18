@@ -8,6 +8,8 @@ import {MorphoVaultV2Adapter} from "../../src/MorphoVaultV2Adapter.sol";
 import {LongETH} from "../../src/LongETH.sol";
 import {ETHEngine} from "../../src/ETHEngine.sol";
 
+// forge script script/unichain/UnichainYieldHub.s.sol:UnichainYieldHubScript --rpc-url "$RPC_URL" --broadcast --optimize --optimizer-runs 0 --verify -vvvv
+
 /// @notice Unichain wiring script for YieldHub + Morpho adapters.
 contract UnichainYieldHubScript is Script {
     address internal constant SWAP_ROUTER_02 = 0x73855d06DE49d0fe4A9c42636Ba96c62da12FF9C;

@@ -12,6 +12,9 @@ import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
 import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
 import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
 
+    // forge script script/unichain/DeployUnichainCore.s.sol:DeployUnichainCore --rpc-url "https://unichain-mainnet.g.alchemy.com/v2/3V4xgHTYKBnVEJLrCe8YN" --broadcast --optimize --optimizer-runs 0 --verify -vvvv
+
+
 /// @notice Fresh Unichain deployment for LongETH + ETHEngine (without YieldHub wiring).
 contract DeployUnichainCore is Script {
     function run() external {

@@ -127,9 +127,53 @@ forge fmt
 
 ### Deploy
 
+Use the numbered scripts in [`script/unichain/steps`](/Users/raphaelnembhard/Projects/flayerlabs/longETH/script/unichain/steps). Each script does one thing so delegated-account rate limits do not break a multi-step deployment.
+
+## Unichain Deployment
+
+Current deployed addresses on Unichain:
+
+- `Deployer / manager`: `0x0CD090fb4bb72Fa55189e540Fa815a0612FDf09b`
+- `USDC`: `0x078D782b760474a361dDA0AF3839290b0EF57AD6`
+- `USDT0`: `0x9151434b16b9763660705744891fA906F660EcC5`
+- `WETH`: `0x4200000000000000000000000000000000000006`
+- `SwapRouter02`: `0x73855d06DE49d0fe4A9c42636Ba96c62da12FF9C`
+
+Deployment contracts:
+
+- `LongETH`: `0x1112f5873547f6BA9cc8D287159742B54f3D28C4`
+- `ETHEngine`: `0xA7Ea1243d067685b35B7dCb979504C9022842BEa`
+
+Ordered deployment flow:
+
+1. `01_DeployLongETH.s.sol`
+2. `02_InitializeLongETHPool.s.sol`
+3. `03_DeployOnlyEthEngine.s.sol`
+4. `04_WireOnlyEthEngine.s.sol`
+5. `05_DeployYieldHub.s.sol`
+6. `06_DeployMorphoAdapter.s.sol` three times for `USDC`, `USDT0`, and `WETH`
+7. `07_SetYieldHubAssetController.s.sol` three times
+8. `08_AddYieldHubSource.s.sol` three times
+9. `09_SetYieldHubMigrationTolerance.s.sol` three times
+10. `10_QueueYieldHubActivation.s.sol` three times with a safe future timestamp
+11. `11_SetLongETHYieldHub.s.sol`
+12. `12_SetEthEngineYieldHub.s.sol`
+13. `13_SetEthEngineSwapRouter.s.sol`
+14. `14_SetEthEngineSwapFeeTier.s.sol` twice for `USDC` and `USDT0`
+
+Example commands:
+
 ```shell
-forge script script/unichain/DeployUnichainCore.s.sol:DeployUnichainCore --rpc-url <unichain_rpc_url> --broadcast
-forge script script/unichain/UnichainYieldHub.s.sol:UnichainYieldHubScript --rpc-url <unichain_rpc_url> --broadcast
+forge script script/unichain/steps/05_DeployYieldHub.s.sol:DeployYieldHub --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/06_DeployMorphoAdapter.s.sol:DeployMorphoAdapter --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/07_SetYieldHubAssetController.s.sol:SetYieldHubAssetController --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/08_AddYieldHubSource.s.sol:AddYieldHubSource --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/09_SetYieldHubMigrationTolerance.s.sol:SetYieldHubMigrationTolerance --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/10_QueueYieldHubActivation.s.sol:QueueYieldHubActivation --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/11_SetLongETHYieldHub.s.sol:SetLongETHYieldHub --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/12_SetEthEngineYieldHub.s.sol:SetEthEngineYieldHub --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/13_SetEthEngineSwapRouter.s.sol:SetEthEngineSwapRouter --rpc-url "$RPC_URL" --broadcast -vvvv
+forge script script/unichain/steps/14_SetEthEngineSwapFeeTier.s.sol:SetEthEngineSwapFeeTier --rpc-url "$RPC_URL" --broadcast -vvvv
 ```
 
 ## Documentation
