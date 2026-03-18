@@ -21,14 +21,19 @@ Captured stable fees are routed to `ETHEngine`, which buys ETH in batches, wraps
 
 ```mermaid
 flowchart LR
-    User([User]) --> LpPosition[Protocol controlled lp position]
-    LpPosition --> ActiveOrIdle{Active or Idle}
-    ActiveOrIdle -->|Idle| Lending[Idle → Lending protocol]
+    User([User]) --> LongETH[LongETH Vault]
+    LongETH --> ActiveOrIdle{Active or Idle}
     ActiveOrIdle -->|Active| AMM[Active liquidity funds AMM]
-    Lending -->|Rewards from stables and ETH| LPRewards[LP rewards]
+    ActiveOrIdle -->|Idle| YieldHub((YieldHub))
+
+    YieldHub --> Morpho[Morpho Adapter]
+    YieldHub --> Aave[Aave Adapter]
+    YieldHub --> Restaking[ETH Restaking Adapter]
+
     AMM -->|Protocol swap fee captured| BuyETH[Stable fees used to buy ETH]
-    BuyETH --> POETH[Protocol Owned ETH]
-    POETH -.->|WETH yield benefits LPs| User
+    BuyETH -->|Buy WETH / route ETH side| YieldHub
+
+    YieldHub -->|Stables/ETH yield| User
 ```
 
 1. LP deposits USDC and USDT and receives receipt shares.
