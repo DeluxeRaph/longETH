@@ -30,7 +30,7 @@ contract BaseSepoliaDeployment is Script {
     // This was the sqrt price of Mainnet USDT/USDC pool at the time of deployment
     uint160 internal constant SQRT_PRICE_1_1 = 79267718175635248400898042726;
 
-    // forge script script/BaseSepolia.s.sol:BaseSepoliaDeployment --rpc-url "https://base-sepolia.g.alchemy.com/v2/Qhkyzs-TjGLfjAGvdkr0K" --broadcast --optimize --optimizer-runs 0 --verify -vvvv
+    // forge script script/BaseSepolia.s.sol:BaseSepoliaDeployment --rpc-url "rpc-url" --broadcast --optimize --optimizer-runs 0 --verify -vvvv
 
     function run() public {
         // Mine a salt that will produce a hook address with the correct flags
